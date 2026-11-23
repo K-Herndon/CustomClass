@@ -25,6 +25,11 @@ public class FantasyDodgeballTeam {
       teamWinnings = 67;
    }
    
+   // creating a team before selecting players or coach
+   public FantasyDodgeballTeam(String teamName, String ownerName){
+      this.teamName = teamName;
+      this.ownerName = ownerName;
+   }
    public FantasyDodgeballTeam(String coachName, String player1Name, String player2Name, String player3Name, String teamName, int teamPoints, int teamRank, double teamWinnings){
       this.coachName = coachName;
       this.player1Name = player1Name;
