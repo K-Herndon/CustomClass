@@ -49,13 +49,14 @@ public class FantasyDodgeballTeam {
    }
    public int getTeamPoints(){
    // will get the private teamPoints variable
-      return 0;
+      return teamPoints;
    }
    public int addPoints(int points){
    // will add points to a team's teamPoints variable
       return 0;
    }
-   public int removePoints(){
+   public static int removePoints(){
+   System.out.print("test");
    // will remove points to a team's teamPoints variable
       return 0;
    }
