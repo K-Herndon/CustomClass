@@ -1,10 +1,10 @@
 public class FantasyDodgeballTeam {
    //instance variables
    private String ownerName;
-   private String coachName;
-   private String player1Name;
-   private String player2Name;
-   private String player3Name;
+   private Player coach;
+   private Player player1;
+   private Player player2;
+   private Player player3;
    private String teamName;
    private int teamPoints;
    private int teamRank;
@@ -14,12 +14,12 @@ public class FantasyDodgeballTeam {
    
    // constructors
    public FantasyDodgeballTeam(){
-      teamName = "Grande Armée";
+      teamName = "Grande Arm" + "\u00E9" + "e";
       ownerName = "French Empire";
-      coachName = "Napoleon Bonaparte";
-      player1Name = "Joachim Murat";
-      player2Name = "Michel Ney";
-      player3Name = "André Masséna";
+      coach = new Player("Napoleon Bonaparte", 10);
+      player1 = new Player("Joachim Murat", 7);
+      player2 = new Player("Michel Ney", 8);
+      player3 = new Player("André Masséna", 7);
       teamPoints = 420;
       teamRank = 3;
       teamWinnings = 67;
@@ -30,11 +30,13 @@ public class FantasyDodgeballTeam {
       this.teamName = teamName;
       this.ownerName = ownerName;
    }
-   public FantasyDodgeballTeam(String coachName, String player1Name, String player2Name, String player3Name, String teamName, int teamPoints, int teamRank, double teamWinnings){
-      this.coachName = coachName;
-      this.player1Name = player1Name;
-      this.player2Name = player2Name;
-      this.player3Name = player3Name;
+   
+   public FantasyDodgeballTeam(Player coach, Player player1, Player player2, Player player3, 
+                                 String teamName, int teamPoints, int teamRank, double teamWinnings){
+      this.coach = coach;
+      this.player1 = player1;
+      this.player2 = player2;
+      this.player3 = player3;
       this.teamName = teamName;
       this.teamPoints = teamPoints;
       this.teamWinnings = teamWinnings;
@@ -48,12 +50,12 @@ public class FantasyDodgeballTeam {
       return 0;
    }
    public int getTeamPoints(){
-   // will get the private teamPoints variable
+   // will get the teamPoints variable
       return teamPoints;
    }
-   public int addPoints(int points){
-   // will add points to a team's teamPoints variable
-      return 0;
+   public int addPoints(int addedPoints){
+      teamPoints += addedPoints;
+      return teamPoints;
    }
    public static int removePoints(){
    System.out.print("test");
@@ -65,4 +67,9 @@ public class FantasyDodgeballTeam {
    // teamWinnings = (totalMoneyPot * (1.5 - 1) * (Math.pow(1.5, (totalTeams - teamRank))))/(Math.pow(1.5, totalTeams) - 1);
       return 0;
    }
+   public String toString()
+    {
+        return "Team Name: " + teamName + "\nOwner: " + ownerName + "\n\nTeam Coach: " + coach + 
+                            "\n\nPlayer 1: " + player1 + "\n\nPlayer 2: " + player2 + "\n\nPlayer 3: " + player3;
+    }
 }
