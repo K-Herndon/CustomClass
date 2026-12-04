@@ -31,16 +31,29 @@ public class FantasyDodgeballTeam {
       this.ownerName = ownerName;
    }
    
-   public FantasyDodgeballTeam(Player coach, Player player1, Player player2, Player player3, 
-                                 String teamName, int teamPoints, int teamRank, double teamWinnings){
+      public FantasyDodgeballTeam(Player coach, Player player1, Player player2, Player player3, 
+                                 String teamName, String ownerName, int teamPoints, int teamRank, double teamWinnings){
+      
       this.coach = coach;
       this.player1 = player1;
       this.player2 = player2;
       this.player3 = player3;
       this.teamName = teamName;
+      this.ownerName = ownerName;
       this.teamPoints = teamPoints;
       this.teamWinnings = teamWinnings;
       this.teamRank = teamRank;
+      }
+      
+      public FantasyDodgeballTeam(Player coach, Player player1, Player player2, Player player3, String teamName){
+         this.coach = coach;
+         this.player1 = player1;
+         this.player2 = player2;
+         this.player3 = player3;
+         this.teamName = teamName;
+         teamPoints = 420;
+         teamRank = 3;
+         teamWinnings = 67;
       }
       
       
